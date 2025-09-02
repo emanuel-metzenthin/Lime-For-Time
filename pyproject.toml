@@ -1,0 +1,74 @@
+[tool.poetry]
+name = "lime-timeseries"
+version = "0.1.0"
+description = "Applying the LIME algorithm for explainable machine learning to time series data"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+packages = [{include = "lime_timeseries.py"}]
+homepage = "https://github.com/emanuel-metzenthin/Lime-For-Time"
+repository = "https://github.com/emanuel-metzenthin/Lime-For-Time"
+
+[tool.poetry.dependencies]
+python = "^3.8"
+numpy = "^1.21.0"
+lime = "^0.2.0"
+scikit-learn = "^1.0.0"
+
+[tool.poetry.group.test.dependencies]
+pytest = "^7.4.0"
+pytest-cov = "^4.1.0"
+pytest-mock = "^3.11.0"
+
+[tool.poetry.scripts]
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py", "*_test.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=lime_timeseries",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml:coverage.xml",
+    "--cov-fail-under=80"
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+    "slow: Slow tests"
+]
+
+[tool.coverage.run]
+source = ["lime_timeseries", "tests"]
+omit = [
+    "*/tests/*",
+    "*/venv/*",
+    "*/__pycache__/*",
+    "*/migrations/*",
+    "*/settings/*"
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:"
+]
+show_missing = true
+precision = 2
+
+[tool.coverage.html]
+directory = "htmlcov"
